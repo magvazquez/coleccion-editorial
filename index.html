@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colección Editorial - Taller Dg'02</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 60px 20px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 3px solid #000;
+        }
+
+        .logo {
+            max-width: 250px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .intro {
+            max-width: 800px;
+            font-size: 1.1em;
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        .intro p {
+            margin-bottom: 15px;
+        }
+
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .fasciculos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .fasciculo {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .fasciculo:hover {
+            transform: translateY(-5px);
+        }
+
+        .fasciculo.pendiente {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        .fasciculo.pendiente:hover {
+            transform: none;
+        }
+
+        .portada-container {
+            width: 100%;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            background: #f5f5f5;
+            border: 3px solid #000;
+            margin-bottom: 15px;
+        }
+
+        .portada-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .fasciculo-info h3 {
+            font-size: 0.9em;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .fasciculo-info h2 {
+            font-size: 1.3em;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .pendiente-tag {
+            display: inline-block;
+            background: #000;
+            color: #fff;
+            padding: 4px 10px;
+            font-size: 0.75em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 8px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 1200px;
+            height: 90vh;
+            background: #fff;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: #fff;
+            border: none;
+            font-size: 2em;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .close-modal:hover {
+            background: #ff0000;
+            color: #fff;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 3px solid #000;
+            margin-top: 60px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .intro {
+                font-size: 1em;
+            }
+
+            .fasciculos-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 30px;
+            }
+
+            .modal-content {
+                height: 80vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <svg class="logo" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="35" font-family="Arial Black, sans-serif" font-size="32" font-weight="900" fill="#000">taller</text>
+            <text x="0" y="70" font-family="Arial Black, sans-serif" font-size="42" font-weight="900" fill="#000">Dg'02</text>
+        </svg>
+        
+        <h1>Colección Editorial de Diseño Gráfico Contrahegemónico</h1>
+        
+        <div class="intro">
+            <p>Esta colección reúne 14 fascículos que exploran modos no convencionales, desobedientes y disruptivos de practicar el diseño gráfico. Propone una mirada alternativa a las narrativas mainstream que han contado la historia del diseño en Latinoamérica desde una perspectiva eurocéntrica.</p>
+            
+            <p>Creados colaborativa y colectivamente en la cátedra Taller de Diseño Gráfico 2 de la Escuela de Arte Carlos Torrallardona, estos materiales nacen de la convicción de que co-diseñar el mundo es lo que lo hará mejor —tanto al mundo como al diseño mismo.</p>
+            
+            <p>Desde el espíritu Ubuntu hasta la desobediencia tecnológica, desde la tipografía y diversidad cultural hasta el antiracismo, cada fascículo es una invitación a repensar el diseño como herramienta de transformación social.</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="fasciculos-grid" id="fasciculosGrid"></div>
+    </main>
+
+    <footer>
+        <p><strong>Taller de Diseño Gráfico 2</strong><br>
+        Escuela de Arte Carlos Torrallardona<br>
+        2025</p>
+    </footer>
+
+    <div class="modal" id="modal">
+        <button class="close-modal" onclick="closeModal()">×</button>
+        <div class="modal-content">
+            <iframe id="calameoFrame" src="" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script>
+        const fasciculos = [
+            {
+                num: "00",
+                titulo: "Teoría",
+                link: "https://www.calameo.com/read/00808786102000cf02dfd",
+                portada: "https://drive.google.com/uc?export=view&id=1Cp0XbGQyhPo5xLZ7PFA-shaM2TU82sm0"
+            },
+            {
+                num: "01",
+                titulo: "Diseñar con espíritu Ubuntu",
+                link: "https://www.calameo.com/read/00808786102000cf02dfd",
+                portada: "https://drive.google.com/uc?export=view&id=1Cp0XbGQyhPo5xLZ7PFA-shaM2TU82sm0"
+            },
+            {
+                num: "02",
+                titulo: "Tomar la palabra",
+                link: "https://www.calameo.com/read/008087861b570f3e16664",
+                portada: "https://drive.google.com/uc?export=view&id=1fc91LsQ4UyyCm3ZXaNiLBh77d529f1ic"
+            },
+            {
+                num: "03",
+                titulo: "Interseccionalidad",
+                link: "https://www.calameo.com/read/00808786133bcadb1f954",
+                portada: "https://drive.google.com/uc?export=view&id=1SXe41uHn9DNSkTLxG1i5E1V7BSw_y5jO"
+            },
+            {
+                num: "04",
+                titulo: "Diseñar una sociedad inclusiva de acceso universal",
+                link: "https://www.calameo.com/read/008087861d13b0e0dba02",
+                portada: "https://drive.google.com/uc?export=view&id=13X0ApTUkSL6hW9Zc-TXtCyr3yYdKSGr1"
+            },
+            {
+                num: "05",
+                titulo: "Te presento la norma mítica",
+                link: "",
+                portada: "https://drive.google.com/uc?export=view&id=1lERPRLW3JjuLXB-oQQE2XLKMGK0oBZUi",
+                pendiente: true
+            },
+            {
+                num: "06",
+                titulo: "Diseño de futuros",
+                link: "",
+                portada: "https://drive.google.com/uc?export=view&id=1lERPRLW3JjuLXB-oQQE2XLKMGK0oBZUi",
+                pendiente: true
+            },
+            {
+                num: "07",
+                titulo: "Tipografía y diversidad cultural",
+                link: "https://www.calameo.com/read/008087861f26c57ad3cdb",
+                portada: "https://drive.google.com/uc?export=view&id=1VriAHKVYGEwvFtDCYDYula6oZrjqbB30"
+            },
+            {
+                num: "08",
+                titulo: "Diselxia Font",
+                link: "https://www.calameo.com/read/008087861fd50425e5eab",
+                portada: "https://drive.google.com/uc?export=view&id=1jb7SUZf2NKGyJAee_ECVQgZ4lgWqEY2Q"
+            },
+            {
+                num: "09",
+                titulo: "Desobediencia tecnológica",
+                link: "https://www.calameo.com/read/008087861b1f55e132ee3",
+                portada: "https://drive.google.com/uc?export=view&id=1RDDHqmF-1ih6fwzePjCsDO_VuAfG74U1"
+            },
+            {
+                num: "10",
+                titulo: "Racismo sistémico",
+                link: "https://www.calameo.com/read/008087861140711c112d8",
+                portada: "https://drive.google.com/uc?export=view&id=1nv0foofNat-IVziRcpytj_ZX6oT2GDw2"
+            },
+            {
+                num: "11",
+                titulo: "Diseño aplicado: los procesos creativos insertos en territorio",
+                link: "https://www.calameo.com/read/008087861f1a87f94e564",
+                portada: "https://drive.google.com/uc?export=view&id=1ABY_YDdfaHVB1Ar8DB8zU0-vPxyB522x"
+            },
+            {
+                num: "12",
+                titulo: "Igualdad frente a equidad",
+                link: "https://www.calameo.com/read/008087861fb522c7912e5",
+                portada: "https://drive.google.com/uc?export=view&id=1aTxcAepN9q_CW0SVOVZ42LIesoozWQ-q"
+            },
+            {
+                num: "13",
+                titulo: "Antiracismo",
+                link: "",
+                portada: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400'%3E%3Crect fill='%23999999' width='300' height='400'/%3E%3Ctext x='150' y='200' font-family='Arial' font-size='24' fill='white' text-anchor='middle'%3EPróximamente%3C/text%3E%3C/svg%3E",
+                pendiente: true
+            }
+        ];
+
+        function renderFasciculos() {
+            const grid = document.getElementById('fasciculosGrid');
+            
+            fasciculos.forEach(fasc => {
+                const div = document.createElement('div');
+                div.className = `fasciculo ${fasc.pendiente ? 'pendiente' : ''}`;
+                
+                if (!fasc.pendiente) {
+                    div.onclick = () => openModal(fasc.link);
+                }
+                
+                div.innerHTML = `
+                    <div class="portada-container">
+                        <img src="${fasc.portada}" alt="${fasc.titulo}" loading="lazy">
+                    </div>
+                    <div class="fasciculo-info">
+                        <h3>Fascículo ${fasc.num}</h3>
+                        <h2>${fasc.titulo}</h2>
+                        ${fasc.pendiente ? '<span class="pendiente-tag">Próximamente</span>' : ''}
+                    </div>
+                `;
+                
+                grid.appendChild(div);
+            });
+        }
+
+        function openModal(link) {
+            const modal = document.getElementById('modal');
+            const iframe = document.getElementById('calameoFrame');
+            iframe.src = link;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            const iframe = document.getElementById('calameoFrame');
+            iframe.src = '';
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        renderFasciculos();
+    </script>
+</body>
+</html>
